@@ -94,6 +94,91 @@ dialog:has(.subjects){scrollbar-gutter:auto}
 @media print{#celestialChat{display:none}}
 .chatFeed{max-height:none;overflow:visible}.chatContent{scrollbar-width:thin;scrollbar-color:#ddc7c0 transparent}.chatPane{max-height:min(650px,calc(100dvh - var(--floor) - 14px))}.chatHead,.chatEnd{flex-shrink:0}.chatTopics button{padding:8px 12px}.poster span{max-width:70%}.poster small{line-height:1.45}
 @media(max-height:710px){.chatHead{padding:11px 15px}.chatTopics{gap:4px}.chatTopics button{padding:7px 10px}.chatEnd{padding:7px}}
+
+/* Homepage collections */
+.batchGrid:not(.expanded) .batchCard:nth-child(n+4){display:none}
+.batchGrid{align-items:stretch}
+.batchCard{--tint:#f9ebef;--ink:#8c314e;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;padding:20px;border:1px solid var(--l);border-radius:12px;background:white;text-align:left;box-shadow:0 3px 10px #56342d06}
+.batchCard.tone1{--tint:#e6efea;--ink:#356350}
+.batchCard.tone2{--tint:#f7ede0;--ink:#84532e}
+.batchCard:hover,.batchCard:focus-visible{color:inherit;border-color:var(--ink);background:white;box-shadow:0 4px 16px #56342d0d}
+.batchHead,.batchDate,.batchEnd,.reviewer,.reviewControls,.ratingStars,.reviewDots{display:flex;align-items:center}
+.batchHead{gap:11px;color:var(--ink);font-size:14px}
+.batchHead .subjectMark{display:grid;place-items:center;background:var(--tint);color:var(--ink);width:39px;height:39px;border-radius:11px}
+.batchCard h3{font-size:19px;margin-top:4px}
+.batchCard p,.reviewer p{font-size:14px;font-weight:400;color:#756863}
+.batchDate{margin-top:auto;padding-top:9px;gap:8px;font-size:14px;color:var(--b);font-weight:500}
+.batchEnd{border-top:1px solid var(--l);padding-top:14px;gap:12px;margin-top:6px}
+.batchEnd span{font-size:17px;color:var(--b)}.batchEnd small{font-size:12px;color:var(--ink);border-radius:5px;background:var(--tint);padding:3px 8px;font-weight:500}
+.batchEnd svg{margin-left:auto;color:var(--p)}
+main>.paidList:has(>:nth-child(3):last-child){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+main>.paidList:has(>:nth-child(3):last-child) .item{padding:17px 16px;border:1px solid var(--l);border-radius:11px;background:#fffdfb;align-items:flex-start}
+main>.paidList:has(>:nth-child(3):last-child) .item h3{font-size:16px}
+main>.paidList:has(>:nth-child(3):last-child) .item p{font-size:13px}
+main>.paidList:has(>:nth-child(3):last-child) .item a{padding:0;font-size:13px;align-self:center}
+main>.paidList:has(>:nth-child(3):last-child) .item>svg{margin-top:2px}
+#reviews{border-radius:14px;background:#faf4ec;border:1px solid #eee2d4;overflow:hidden;touch-action:pan-y}
+.reviewWindow{overflow:hidden}
+.reviewTrack{display:flex;align-items:stretch;transition:transform .45s cubic-bezier(.25,.7,.3,1)}
+.reviewSlide{display:grid;grid-template-columns:minmax(205px,28%) 1fr;align-items:center;gap:32px;padding:32px 4% 18px;flex:0 0 100%;min-width:0}
+.portrait{border-radius:50%;width:76px;height:76px;flex-shrink:0;overflow:hidden}
+.reviewer{gap:16px}
+.reviewer h3{font-size:18px;margin-bottom:5px}
+.reviewQuote{border-left:1px solid #e1cdbd;padding-left:36px}
+.ratingStars{gap:3px}
+.reviewQuote blockquote{font:500 21px/1.5 Georgia,"Microsoft JhengHei",serif;color:#3c241f;margin:11px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
+.reviewControls{padding:0 4% 18px;justify-content:space-between}
+.reviewControls .row{gap:8px}
+.reviewControls .row button{padding:0;width:36px;height:36px;border-radius:50%;border:1px solid #ddcbbd;background:white;color:var(--b)}
+.reviewControls .row button:hover{border-color:var(--p);color:var(--p)}
+.reviewControls .row button:nth-child(2) svg{transform:rotate(180deg)}
+.reviewControls .row #cycle{font-size:13px;background:transparent;border:none;border-radius:6px;width:auto;padding-inline:10px}
+.reviewDots button{padding:0;width:21px;height:33px}
+.reviewDots button:before{content:"";display:block;height:7px;width:7px;border-radius:10px;background:#cdb9a9}
+.reviewDots button[aria-current=true]:before{background:var(--p);width:18px}
+.reviewDots{flex-wrap:wrap}
+.reviewItem .portrait{width:48px;height:48px}
+.reviewItem .grow{min-width:min(100%,250px)}
+.reviewItem p{font-size:14px;margin-top:6px}
+.reviewItem .ratingStars svg{width:14px}
+.facePicker{border:none;display:flex;align-items:center;padding:0;gap:12px;margin:0;flex-wrap:wrap}
+.facePicker legend{font-size:13px;font-weight:600;margin-bottom:8px}
+.facePicker label{display:block;min-width:0;flex:0;position:relative;cursor:pointer}
+.facePicker .portrait{width:54px;height:54px;border:3px solid white}
+.facePicker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.facePicker input:checked+.portrait{outline:2px solid var(--p)}
+.facePicker input:focus-visible+.portrait{outline:3px solid #56342d}
+#formIssue{color:#b53c45;font-size:14px}
+#formIssue:empty{display:none}
+.sidebar a svg,dialog nav a svg{width:19px;height:19px;stroke-width:1.65}
+.sidebar a:not(.on) svg{color:#614b44}
+.sidebar a.on svg{stroke-width:1.9}
+@media(max-width:1120px){
+.batchGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.batchCard{padding:16px}
+.batchDate{font-size:13px;flex-wrap:wrap}
+main>.paidList:has(>:nth-child(3):last-child) .item a{width:100%;justify-content:flex-start;padding-left:36px}
+.reviewer{flex-direction:column;align-items:start;gap:10px}
+.reviewSlide{gap:20px;grid-template-columns:180px 1fr}
+.reviewQuote{padding-left:24px}
+}
+@media(max-width:810px){
+.batchGrid,main>.paidList:has(>:nth-child(3):last-child){grid-template-columns:1fr;gap:12px}
+main>.paidList:has(>:nth-child(3):last-child) .item a{width:auto;padding:4px}
+.reviewSlide{grid-template-columns:1fr;gap:18px;padding:24px}
+.reviewer{flex-direction:row;align-items:center;gap:13px}
+.reviewQuote{border:0;padding:0}
+.reviewQuote blockquote{font-size:18px}
+.reviewer .portrait{width:60px;height:60px}
+.reviewControls{padding:0 20px 18px;gap:10px}
+.reviewControls .row{flex-wrap:nowrap}
+.reviewDots button{width:17px}
+.batchCard{gap:6px}
+.facePicker{gap:8px}
+.facePicker .portrait{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.reviewTrack{transition:none}}
+
 </style><body><div id="root"><div class="skeleton" aria-label="DSE Celestial"><div></div><div></div><div></div></div></div><dialog></dialog><aside></aside><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],range=n=>Array.from({length:n},(_,i)=>i),repeat=(n,f)=>range(n).map(f).join(''),list=s=>s.split('|'),date=(offset=0)=>new Date(Date.now()+28800000+offset*86400000).toISOString().slice(0,10),month=()=>+date().slice(5,7),clock=n=>[Math.floor(n/60),Math.floor(n%60)].map(x=>String(x).padStart(2,'0')).join(':'),money=n=>'HK$'+Number(n).toLocaleString('en-HK',{maximumFractionDigits:2})
 const roles=list('Public website~公開網站|Student~學生|Tutor~導師|Super admin~超級管理員|Finance~財務|Marketing~市場推廣|Customer support~客戶服務|Parent~家長|Content manager~內容管理員|Teaching assistant~助教')
 const pages=list('Home~首頁|Courses~課程|Digital Notes~電子筆記|Course catalogue~課程目錄|Mock Tests~模擬考試|Our Tutors~導師團隊|DSE Insights~文憑試專欄|About Us~關於我們|Contact~聯絡我們|Cart~購物車|My Courses~我的課程|Live Classes~直播課堂|Study Planner~溫習計劃|Practice~練習|Assignments~功課|My Notebook~我的筆記|Mistake Book~錯題簿|Doubt Solving~學習答疑|AI Tutor~AI 導師|Performance~學習表現|Exam Calendar~考試日曆|JUPAS Planner~大學聯招規劃|Saved Resources~已儲存資源|Community~學習社群|Purchases~購買記錄|Notifications~通知|Help Centre~幫助中心|Settings~設定|Writing Studio~寫作坊|Course Builder~建立課程|Video Library~影片庫|Question Bank~題庫|Essay Marking~作文批改|Students~學生管理|Announcements~公告|Earnings~收入|Tutors~導師管理|Staff~職員管理|Categories~類別|Content Library~內容庫|Course Approvals~課程審批|Orders~訂單|Payments~付款|Refunds~退款|Subscriptions~訂閱|Enrolments~報讀記錄|Coupons~優惠碼|Campaigns~推廣活動|Banner Management~橫幅管理|Support Tickets~支援工單|Analytics~數據分析|Shopify Migration~Shopify 資料遷移|Video Management~影片管理|Website Management~網站管理|Roles & permissions~角色及權限|Audit Logs~操作記錄|Integrations~整合|System Settings~系統設定|Attendance~出席記錄|Reports~報告|Feedback~評語|Sharing~分享設定|Resources~教材|Calendar~日曆|Flashcards~溫習卡|Lesson~課堂|Course details~課程詳情|Checkout~結帳|Exam~考試|Reader~閱讀器|Classroom~課室|Results~成績|Compare~比較|Policies~政策|Search~搜尋|Certificates~證書|System status~系統狀態|Presentation mode~簡報模式|Overview~概覽|Review~審閱|AI Teaching Assistant~AI 教學助理|Settlement~結算|Disputes~爭議|Media~媒體|FAQs~常見問題|Profile~個人資料|Revision~溫習|Programme~學系|Publication~發佈|Questions~問題|Schedule~時間表|Student Dashboard~學生中心|Explore Courses~探索課程|Continue Learning~繼續學習|Demo Mode~示範模式|Reset demo data~重設示範資料|Save~儲存|Submit~提交|Edit~編輯|Remove~移除|Next~下一步|Previous~上一步|View all~查看全部|Back~返回|Add~新增|All~全部|Done~完成|Pending~待處理|Paid~已付款|Failed~失敗|Refunded~已退款|Under review~審核中|Draft~草稿|Published~已發佈|Reply~回覆|Resolved~已解決|Open~開啟|Saved~已儲存|Close~關閉|No records yet~暫無記錄|Start~開始|Pause~暫停|Resume~繼續|Download~下載|Subject~科目|Language~語言|Year~年份|Price~價格|Status~狀態|Name~名稱|Details~詳情|Date~日期|Time~時間|Report~舉報|Preview~預覽|Approve~批准|Publish~發佈|Duplicate~複製|Delete~刪除|Cancel~取消|Retry~重試|New~新增|Complete~完成|Topic~課題|Score~分數|Answer~答案|Explanation~解釋|Notes~筆記|Discussion~討論|Transcript~文字稿|Bookmark~書籤|Duration~時長|Type~類型|Title~標題|Description~描述|Priority~優先次序|Practice questions~練習題|Export CSV~匯出 CSV|Today~今天|Week~星期|Month~月份|Start date~開始日期|End date~結束日期|Print~列印|Version history~版本記錄|Chapter~章節|Sample~示例|Difficulty~難度|Form~年級|Goal~目標|Hours~小時|Feedback received~已收到評語|Access~使用權|Revision plan~溫習安排|Payment~付款|Revenue~收入|Student~學生|Tutor~導師|Active~生效中|Paused~已暫停|Scheduled~已排程|Processing~處理中|Cancelled~已取消|Partially refunded~部分退款|Escalated~已轉交|Submitted~已提交|Feedback sent~已發送評語|Review answers~檢視答案|Search courses~搜尋課程|Add to cart~加入購物車|Buy now~立即購買|Gift course~贈送課程|Wishlist~願望清單|Waitlist~候補名單|Upcoming~即將開課|Closed~已截止|Enrolled~已報讀|Related courses~相關課程|Lesson overview~課堂簡介|Curriculum~課程大綱|Lessons~課堂|Exam year~考試年份|Teaching language~授課語言|Exam language~考試語言|English~英文|Chinese~中文|Newest~最新|Popularity~熱門程度|Sort~排序|Apply~套用|Discount~折扣|Subtotal~小計|Total~總額|Receipt~收據|Invoice~發票|Success~成功|Request refund~申請退款|Refund~退款|Messages~訊息|Mark complete~標記完成|Send~發送|Ask a question~提出問題|Save for later~稍後查看|Start demo migration~開始示範遷移|Rollback~復原|Create course~新增課程|Submit for approval~提交審批|Create banner~新增橫幅|Placement~位置|Audience~對象|Headline~標題|View~查看|Join~加入|Mark~批改|Session~課節|Progress~進度|Deadline~截止日期|Time left~剩餘時間|Daily~每日|Weekly~每週|Monthly~每月|Start test~開始測驗|Accuracy~準確率|Mistakes~錯題|Correct~正確|Incorrect~錯誤|Unanswered~未作答|Generate study plan with AI~用 AI 生成溫習計劃|Add task~新增任務|Task~任務|Target grade~目標等級|School form~就讀年級|New ticket~新增工單|Save draft~儲存草稿|View course~查看課程|Join class~進入課堂|Replay~重溫|Schedule class~安排課堂|Search history~搜尋記錄|Settings saved~設定已儲存|Demo only~僅供示範|Change role~切換角色|Reset~重設|Welcome back~歡迎回來|Featured courses~精選課程|Explore subjects~探索科目|Upcoming batches~即將開課|Popular notes~熱門筆記|Student reviews~學生評價|See courses~查看課程|New student~新學生|Saved questions~已儲存題目|No results~找不到結果|Upload~上載|Simulate upload~模擬上載|Reopen~重新開啟|Resolve~解決|Assign~分配|Search results~搜尋結果|Filter~篩選|Medium~授課語言|All subjects~所有科目|Sample data~示範資料|View details~查看詳情|Study time~學習時間|Review queue~待審清單|Select~選擇|Play~播放|Fullscreen~全螢幕|Split screen~分割畫面|Save note~儲存筆記|Start over~重新開始|Add note~新增筆記|New message~新訊息|Not started~未開始|Completed~已完成|In progress~進行中|Notification~通知|Help & Support~幫助與支援|New course~新課程|View receipt~查看收據|Manage~管理|Messages sent~已發送訊息|Scheduled classes~已安排課堂|Study plan~溫習計劃')
@@ -134,7 +219,7 @@ let ink=['#714239','#804058','#4f5745'][art%3],sun=['#eaa0a9','#d98fa3','#d7ab79
 return `<svg viewBox="0 0 680 345" fill="none" aria-hidden="true"><circle cx="425" cy="155" r="118" fill="${sun}"/><path fill="#efddce" d="M0 276L89 213 124 209 190 161 223 177 269 141 334 195 398 153 456 196 553 139 586 151 680 83V300H0Z"/><g stroke="${ink}" stroke-width="1.4" stroke-linejoin="round"><path d="M37 274l96-53 27-1 55-28 27 8 41-22 63 48 99-40 56 23 126-71 53 13M316 77q10-6 17 2 7-10 16-8M201 115q9-3 16 4 7-8 16-6M565 47q8-4 14 2 5-8 14-6"/><g fill="#faf4ec">${repeat(31,i=>{let x=57+i*21,h=29+(i*37)%75;return `<g transform="translate(${x} ${282-h})"><path d="M0 0h25v${h}H0zM6 0v${h}M10 4h12M10 9h12M10 14h12"/><path d="M10 20v${h-21}m5 0V20m5 0v${h-21}" opacity=".4"/></g>`})}<path d="M183 280V124l10-14h24l9 14v156zM191 117v163m6-170v170m7-170v170m7-170v170m7-170v170M470 278V91l40 36v151zM470 91V51m10 49V56M470 91l40 92-40 49 40 46M510 127l-40 56 40 49-40 46M470 183h40M528 279V160l29-9 19 9v119zm29-128v128M595 279V97l8-18h30l7 18v182zM603 79v200m8-200v200m7-200v200m7-200v200m7-200v200"/><path d="M0 285h680v65H0" stroke="none"/><path d="M12 285h668M80 280h600M135 276q31-4 47-28 39 29 90 13l-11 15z"/></g>${repeat(41,i=>`<path opacity=".58" d="M${(i*137)%665} ${290+i*31%54}h${15+i*19%64}"/>`)}<g transform="translate(281 104)"><path d="M77 203V2m-55 201V65m101 135V83" stroke-width="3"/><path fill="#993553" d="M74 8Q19 42 39 146L76 165Q106 74 74 8M20 68Q-20 99-12 153L21 165Q38 120 20 68M122 85Q96 116 102 152L122 164Q146 122 122 85"/><path stroke="#f8dfe5" d="M55 29l25 5M43 50l42 7M37 72l51 10M35 95l51 12M36 120l45 15M1 95l23 7M-9 117l34 9M-12 138l35 10M111 107l18 6m-24 14 24 7m-27 10 24 8"/><path fill="#56342d" d="M-31 181q85 21 182-4l-23 27H-9z"/><path fill="#faf4ec" d="M6 188v-12h97v10zM24 176v-7h60v7"/></g></g></svg>`}
 function hero(b,home=false){return `<div class="hero" onclick="trackCampaign(${db.banners.indexOf(b)})">${bannerArt(b)}<section><div class="eyebrow">HKDSE 2027　 /　${t(home?'Exam preparation~應試準備':'Featured~精選')}</div><h1>${tr(b.name)}</h1><p>${tr(b.desc)}</p>${row(link(home?1:66,b.cta,b.c,r,'primary')+(home?link(0,'Continue Learning',0,1,'outline') :''))}</section></div>`}
 function banner(place){let b=db.banners.filter(b=>b.place===place&&b.status==='Active'&&(!b.start||b.start<=date())&&(!b.end||b.end>=date())&&(!b.limit||b.hits<b.limit)&&(!b.audience||b.audience==='All'||(b.audience==='Enrolled'?user().ids.length:!user().ids.length))).sort((a,b)=>b.priority-a.priority)[0];if(b)b.hits++;return place===5?b?.name||'2027 HKDSE enrolment is open　 ·　 Use DSE10 for 10% off~2027 文憑試課程現正招生　 ·　 輸入 DSE10 享九折優惠':b?hero(b,b.cta==='Explore Courses'):''}
-function navigation(){return menus[r].map((g,i)=>{let html=g.map(j=>link(j,j===91?pages[91]:j===0&&r>1?'Overview':j===1&&r===1?'Explore Courses':webTitle(j),0,j===91?1:r,p===j?'on':'',!r?'':({0:'home',11:'play',12:'calendar',13:'pen',18:'star',19:'chart',25:'bell',27:'user',33:'user',36:'user',37:'user',42:'cart',41:'cart',43:'cart',50:'chart',48:'star',25:'bell',34:'bell',29:'pen',30:'play',52:'play',32:'pen',28:'pen',63:'calendar',20:'calendar',23:'user',46:'star',47:'star',17:'pen',49:'pen',51:'globe',53:'globe',56:'globe',59:'chart',35:'chart',81:'chart',54:'user',57:'user',21:'chart'}[j]||'book'))).join('');return r?`<details open><summary>${t(groupLabel(i))}</summary>${html}</details>`:html}).join('')}
+function navigation(){return menus[r].map((g,i)=>{let html=g.map(j=>link(j,j===91?pages[91]:j===0&&r>1?'Overview':j===1&&r===1?'Explore Courses':webTitle(j),0,j===91?1:r,p===j?'on':'',navIcon(j))).join('');return r?`<details open><summary>${t(groupLabel(i))}</summary>${html}</details>`:html}).join('')}
 function poster(i){let c=db.courses[i],s=c.s;if(c.thumb)return '<a class="poster" style="padding:0" href="'+path(66,i)+'"><img style="width:100%;height:155px;object-fit:cover" alt="'+name(i)+'" src="'+esc(c.thumb)+'"></a>';return `<a class="poster" style="--tone:${['#f8dfe5','#e2ebe2','#f2e8dc','#f4dad0'][s%4]}" href="${path(66,i)}"><span><small>HKDSE ${c.year}　 /　${tr(c.form)}</small>${tr(c.name).replace(' · ','<br>')}</span><svg viewBox="0 0 150 140" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="87" cy="84" r="60" fill="white" opacity=".42" stroke="none"/><g transform="rotate(-12 80 80)">${s===0?'<path d="M23 111V42Q53 36 78 54Q102 36 136 42V111Q106 105 78 125Q55 106 23 111ZM78 54V125M16 50V119Q43 114 73 129M143 50V119Q112 114 83 129"/><text x="34" y="79" fill="currentColor" stroke="none" font-size="25" font-family="Georgia">Aa</text>'+repeat(6,j=>`<path d="M87 ${59+j*8}q20-9 40-7"/>`):s===1?repeat(9,j=>`<path d="M${75+37*Math.sin(j*.7)} ${12+j*13}H${75-37*Math.sin(j*.7)}"/>`)+'<path stroke-width="4" d="M42-5C42 43 112 48 112 91S42 128 42 169M112-5C112 43 42 48 42 91S112 128 112 169"/>':s===2?'<path d="M13 92h131M64 12v124M16 23Q67 187 135 18"/><text x="74" y="55" stroke="none" fill="currentColor" font-family="Georgia" font-size="20">x² + y</text>':`<g transform="translate(24 26) scale(4.5)" stroke-width=".5"><path d="${paths[sym[s]]}"/></g>`}</g></svg></a>`}
 function cards(ids){return ids.length?row(ids.map(i=>{let c=db.courses[i];return row(poster(i)+`<section class="stack">${line(tr(db.tutors[c.t].name)+tag(user().ids.includes(i)?'Enrolled':c.batch||c.lang))}${line(`<b>${money(c.price)}</b>`+row(btn('','toggle(db.wish,'+i+');done()',db.wish.includes(i)?'on':'','heart')+link(66,'View course',i,r,'link')))}</section>`,'card')}).join(''),'grid'):empty()}
 function faq(){return stack((db.records[84]||[]).filter(x=>x.status==='Published').map(x=>fold(x.name,tr(x.desc))).join('')+fold('How long is access?~課程有效期有多長？',t('Most courses include 365 days of access.~大部分課程的有效期為一年。'))+fold('What does enrolment include?~報讀課程包括甚麼？',t('Your course includes lessons, revision notes and timed practice.~課程包括課堂、溫習筆記及限時練習。'))+fold('How do refunds work?~如何退款？',t('Request a simulated refund in Purchases. Finance reviews the request.~在購買記錄內提出模擬退款申請，由財務團隊審批。')))}
@@ -253,7 +338,7 @@ let menu=btn('',"box(roles[r],navigation())",'mobile','menu')+(r?btn('',"let s=$
 let nav=r?`<span class="role wide">${tr(roles[r])}</span>`:`<nav>${[0,1,2,4,5].map(j=>link(j,webTitle(j),0,0,p===j?'on':'')).join('')}${btn('More ▾~更多 ▾','box(roles[0],navigation())')}</nav>`
 let tools=row(btn('','searchBox()','','search')+link(9,db.cart.length||'',0,r,'','cart')+(r?link(25,'',0,r,'','bell')+btn(userEye(),'demo()','wide','user'):link(0,'Student Dashboard',0,1,'primary')),'tools')
 let footer=`<footer class="base"><div>${brand}<div>${tr('Learning for the HKDSE~香港中學文憑試學習平台')}<br>© 2027 · DSE Celestial</div></div>${[['Explore Courses',1,2,4],['About Us',5,6,7,8],['Help Centre',26,73,76]].map(([title,...ids])=>`<div><strong>${t(title)}</strong>${ids.map(j=>link(j,pages[j],0,j===26?1:0)).join('')}</div>`).join('')}<small>${t('Demo only')} · HKD · HKT</small></footer>`
-return `<div class="strip"><span>${tr(banner(5))}</span>${row(btn('Demo Mode','demo()')+' · '+btn(roles[r],'demo()')+btn(zh?'English~English':'繁體中文','toggleLang()','','globe'))}</div><header>${row(menu+brand,'brandGroup')}${nav}${tools}</header>${tour>=0?tourBar():''}${r?`<div class="workspace"><div class="sidebar" ${db.collapsed?'hidden':''}>${navigation()}</div>`:''}<main>${!r&&webEntry(p)?item(tr(webTitle(p)),tr(webEntry(p).desc)):''}${p&&p!==66?line(`<h1>${tr(webTitle(p))}</h1>`+btn('Back','history.back()'))+'<br>':''}${publicHeading()}${html}</main>${r?'</div>':''}${footer}<div class="bottom">${(r>1?[0,...menus[r][0].slice(1,4),27]:[0,1,13,18,27]).map((j,i)=>link(j,i===4?'Profile':pages[j],0,r>1?r:i>1?1:r,p===j?'on':'',['home','book','pen','star','user'][i])).join('')}</div>`
+return `<div class="strip"><span>${tr(banner(5))}</span>${row(btn('Demo Mode','demo()')+' · '+btn(roles[r],'demo()')+btn(zh?'English~English':'繁體中文','toggleLang()','','globe'))}</div><header>${row(menu+brand,'brandGroup')}${nav}${tools}</header>${tour>=0?tourBar():''}${r?`<div class="workspace"><div class="sidebar" ${db.collapsed?'hidden':''}>${navigation()}</div>`:''}<main>${!r&&webEntry(p)?item(tr(webTitle(p)),tr(webEntry(p).desc)):''}${p&&p!==66?line(`<h1>${tr(webTitle(p))}</h1>`+btn('Back','history.back()'))+'<br>':''}${publicHeading()}${html}</main>${r?'</div>':''}${footer}<div class="bottom">${(r>1?[0,...menus[r][0].slice(1,4),27]:[0,1,13,18,27]).map((j,i)=>link(j,i===4?'Profile':pages[j],0,r>1?r:i>1?1:r,p===j?'on':'',navIcon(j))).join('')}</div>`
 }
 function detail(i){
 let c=db.courses[i],own=user().ids.includes(i),teacher=db.tutors[c.t],resume=range(4).find(k=>db.progress[i*4+k]!==1800)||0
@@ -429,7 +514,7 @@ return stack(panel(row(sel('ss','Subject',['All',...subjects],db.statSubject||0,
 function publishContent(){
 let seeds=['Home','About Us','Contact','FAQs','Digital Notes','Our Tutors','DSE Insights']
 let entries=db.web??=seeds.map((x,i)=>({key:x,name:pages[[0,7,8,84,2,5,6][i]],desc:i?'Discover our bilingual resources.~探索雙語學習資源。':db.banners[0].desc,status:'Published',history:[]}))
-return panel(line(heading('Website Management')+link(0,'Preview',0,0,'outline'))+entries.map((x,i)=>item(tr(x.name),tag(x.status)+' '+tr(x.desc),row(btn('Edit',`webEdit(${i})`)+(x.history.length?btn('Rollback',`webRollback(${i})`):'')))).join(''))}
+return stack(row(link(305,'Upcoming batches',0,r,'outline',navIcon(305))+link(306,'Student reviews',0,r,'outline',navIcon(306)))+panel(line(heading('Website Management')+link(0,'Preview',0,0,'outline'))+entries.map((x,i)=>item(tr(x.name),tag(x.status)+' '+tr(x.desc),row(btn('Edit',`webEdit(${i})`)+(x.history.length?btn('Rollback',`webRollback(${i})`):'')))).join('')))}
 function webEdit(i){let x=db.web[i];box('Edit',row(field('we','English',t0(x.name))+field('wc','繁體中文',x.name.split('~')[1]))+area('de','Description',t0(x.desc))+area('dc','繁體中文',x.desc.split('~')[1])+sel('stat','Status',['Published','Draft','Paused'],x.status)+field('pub','Date',x.pub||date(),'date')+btn('Save',`let x=db.web[${i}];x.history.push({...x,history:[]});Object.assign(x,{name:pair(v('we'),v('wc')),desc:pair(v('de'),v('dc')),status:v('stat'),pub:v('pub'),changed:true});done()`,'primary'))}
 function webRollback(i){let x=db.web[i],prev=x.history.pop();db.web[i]={...prev,history:x.history};done()}
 function webEntry(page){return db.web?.find(x=>x.key===t0(pages[page])&&x.changed&&x.status==='Published'&&(!x.pub||x.pub<=date()))}
@@ -643,6 +728,307 @@ let el=$('#root');el.setAttribute('aria-busy','true')
 requestAnimationFrame(()=>{el.removeAttribute('aria-busy');route()})
 }
 
+// One line symbol per destination. A destination keeps its icon across roles.
+const destinationPaths={
+  0:paths.home,
+  1:'M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm5-2 6 6M7 10h6m-3-3v6',
+  2:'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h5',
+  4:'M14 3H4v18h8M7 7h5m-5 4h3m7 10a5 5 0 1 1 0-10 5 5 0 1 1 0 10Zm0-7v2l2 1',
+  5:'M2 7l10-5 10 5-10 5zM6 10v5q6 5 12 0v-5M22 7v9',
+  6:'M4 5h15v15H5a3 3 0 0 1-3-3V9h2M5 5v12m3-8h8m-8 4h3m3 0h2m-8 4h8',
+  7:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.3',
+  8:'M2 5h20v14H2zM2 6l10 8L22 6',
+  9:paths.cart,
+  10:paths.book,
+  11:'M3 6h12v12H3zM15 10l6-3v10l-6-3zM6 9h2',
+  12:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',
+  13:'M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 7-7m-2 2V4l3-2v3h3l-3 3h-3',
+  14:'M8 5H5v17h14V5h-3M8 3h8v4H8zM8 12l1 1 2-2m2 1h3m-8 5h1m4 0h3',
+  15:'M6 3h14v18H6zM10 3v18M3 7h4m-4 5h4m-4 5h4m6-9h4',
+  16:'M18 12V3H6Q3 3 3 6v12q0 3 3 3h6M3 17h8m-1-10v4m0 2v.2m5 2 6 6m0-6-6 6',
+  17:'M3 4h18v14H9l-5 4v-4H3zM9 9a3 3 0 1 1 5 2l-2 1m0 3v.1',
+  18:'M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6m-3 11v4m-2-2h4',
+  19:'M3 20h18M5 16v-3m6 3v-6m6 6V8M3 10l6-5 4 2 7-5',
+  20:'M3 5h18v15H3zM7 3v4m10-4v4M3 10h18m-5 3-2 4m-2-4 2 4m-6-4v4',
+  21:'M2 9 12 3l10 6zM4 20h16M6 12v5m4-5v5m4-5v5m4-5v5',
+  22:'M6 3h12v18l-6-4-6 4z',
+  23:'M3 3h13v11H8l-5 4zM19 8h2v13l-4-4h-6M7 7h5m-5 3h3',
+  24:'M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6m-6 4h3',
+  25:paths.bell,
+  26:'M3 13v-2a9 9 0 1 1 18 0v6a4 4 0 0 1-4 4h-4M3 12h4v6H3zm14 0h4v6h-4z',
+  27:'M4 7h7m4 0h5M4 17h2m4 0h10M15 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  28:'M3 21l6-6m-5 5L6 8l9-4 5 5-4 9zM14 5l5 5m-6 3a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  29:'M4 4h15v7M4 4v16h7M8 8h6m-6 4h3m6 1v8m-4-4h8',
+  30:'M3 8h18v13H3zM6 5h12M9 2h6m-5 10 5 3-5 3z',
+  31:'M3 5q9-5 18 0v14q-9 5-18 0zM3 5q9 5 18 0M3 12q9 5 18 0',
+  32:'M4 3h12v6M4 3v18h8M7 8h4m-4 4h4m-4 4h2m4 5 1-4 6-6 2 2-6 7z',
+  33:'M15 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2q1-7 9-6m6 1v7m-4-3h8',
+  34:'M3 9h6l11-5v15L9 14H3zM9 9v5m-4 0 2 7h4l-2-7',
+  35:'M4 6l14-3v4M3 7h17v13H3zM21 11h-6v5h6z',
+  36:'M4 4h17v13h-8m-2-9 5 4m-4 0 4-4M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M1 21q5-9 10 0',
+  37:'M3 7h18v13H3zM8 7V4h8v3M3 11q9 5 18 0m-9 2v3',
+  38:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+  39:'M3 4h4v16H3zm7 0h3v16h-3zm5 2 4-1 3 14-4 1z',
+  40:'M12 2 21 6v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6',
+  41:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M8 5l9 5',
+  42:'M2 5h20v14H2zM2 10h20M6 15h4',
+  43:'M3 5v6h6M3 11a9 9 0 1 1 2 7m7-12v12m3-9h-4a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9',
+  44:'M3 10a9 9 0 0 1 16-4l2 2m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-2m0 5v-5h5',
+  45:'M11 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 20q5-10 12 0m0-9 3 3 6-7',
+  46:'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM9 15l6-6m-6 0v.2m6 5.6v.2',
+  47:'M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0',
+  48:'M2 4h20v16H2zM2 16l6-6 6 6 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+  49:'M4 6h16v4a2 2 0 1 0 0 4v4H4v-4a2 2 0 0 0 0-4zM14 6v2m0 3v2m0 3v2',
+  50:'M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8z',
+  51:'M4 7h10l1 12H3zM6 8V5a3 3 0 1 1 6 0v3m4 5h6m-3-3 3 3-3 3',
+  52:'M2 4h20v13H2zM8 21h8m-4-4v4M10 7l5 3-5 3z',
+  53:'M2 4h20v16H2zM2 9h20M6 6.5h.1M8 9v11',
+  54:'M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0v3m-5 4v3',
+  55:'M3 4h14v8M3 4v16h8M6 8h8m-8 4h4m9 4a4 4 0 1 1-8 0 4 4 0 1 1 8 0m-1 3 4 3',
+  56:'M7 3v6m8-6v6M4 9h14v2a7 7 0 0 1-14 0zM11 18v4',
+  57:'M10 2h4l1 3 3 1 3 4-2 2 2 3-3 4-3-1-1 4h-4l-1-4-3 1-3-4 2-3-2-2 3-4 3-1zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  58:'M2 4h20v16H2zM6 9l1 1 2-2m3 1h6M6 15l1 1 2-2m3 1h6',
+  59:'M5 3h14v18H5zM9 16v-3m3 3V8m3 8v-6',
+  60:'M12 3l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
+  61:'M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12-7a3 3 0 1 1-6 0 3 3 0 1 1 6 0m0 14a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 11l6-4m-6 6 6 4',
+  62:'M3 5h7l2 3h9v12H3zM12 10v7m-3-3 3 3 3-3',
+  63:paths.calendar,
+  64:'M3 9h15v12H3zM6 6h15v12M9 3h12m-10 9v6m-3-3h6',
+  75:'M18 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0M8 14l-2 8 6-3 6 3-2-8',
+  79:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  80:'M4 7h16v13H4zM12 3v4M8 12v1m8-1v1m-7 4h6M1 11v5m22-5v5',
+  81:'M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4',
+  82:'M12 3 22 21H2zM12 9v5m0 3v.2',
+  83:'M3 5h18v14H3zM7 5v14M17 5v14M3 10h4m10 0h4M3 14h4m10 0h4',
+  84:'M2 4h20v16H2zM5 9h2m3 0h9M5 15h2m3 0h9',
+  91:'M3 3h18v18H3zM3 10h18M10 10v11',
+  305:'M5 3v5m9-5v5M3 6h15v5m-15-5v14h7M3 11h8m11 6a5 5 0 1 1-10 0 5 5 0 1 1 10 0m-5-3v3l2 1',
+  306:'M3 5h18v13H9l-5 4v-4H3zM12 7l1.5 3 3.5.5-2.5 2.5.5 3-3-1.5L9 16l.5-3L7 10.5l3.5-.5z'
+}
+for(const [id,d] of Object.entries(destinationPaths))paths['nav'+id]=d
+function navIcon(id){return 'nav'+id}
+Object.assign(paths,{
+  integral:'M16 3c-5-4-5 4-5 9s0 13-5 9m-2-9h14',
+  vector:'M4 3v17h17M5 19 19 5m-7 0h7v7',
+  history:'M4 20h16M3 8h18l-9-5zM6 11v6m6-6v6m6-6v6',
+  citizen:'M14 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M3 19q1-8 12-5m0 4 2 2 5-6'
+})
+sym[6]='integral';sym[7]='vector';sym[10]='history';sym[11]='citizen'
+
+// Public homepage collections and their local publishing controls
+pages[305]='Upcoming batches~即將開課'
+pages[306]='Student reviews~學生評價'
+for(const role of [3,8])menus[role][role===3?2:0].push(305,306)
+function seedShowcase(){
+  db.batches??=db.courses.flatMap((c,i)=>c.batch==='Upcoming'?[{course:i,published:true}]:[])
+  db.batches.forEach((x,i)=>{
+    x.day??=date(4+i*4)
+    x.time??=['17:30','18:00','19:30'][i%3]
+    x.seats??=[8,12,5,10][i%4]
+  })
+  db.reviews??=[
+    ['Chloe Lau',0,0,5,'I used to run out of time on Paper 2. Planning each paragraph before I start has made the last ten minutes much calmer.','以前考英文卷二總是不夠時間。現在我會先想好每段的重點，最後十分鐘也能從容地檢查。'],
+    ['Marcus Cheung',1,2,5,'The worked examples showed me where I was losing marks. I now write down the factorisation step instead of jumping to the answer.','例題讓我看清楚失分的原因。現在我會寫出因式分解的步驟，不會直接跳到答案。'],
+    ['Tiffany Yip',2,1,4,'I made flashcards from the biology notes and reviewed them on the bus. It finally helped me tell diffusion and osmosis apart.','我把生物筆記製成溫習卡，每天在巴士上重溫，終於分清楚擴散和滲透作用。'],
+    ['Ryan Lo',3,3,5,'Being able to ask a question at the exact point in a chemistry lesson saved me from replaying the whole chapter.','看化學課時可以在不明白的地方直接提問，不用再從頭重看整章。'],
+    ['Natalie Chan',4,4,5,'My tutor compared two drafts of my essay. Seeing both versions together helped me understand how to improve the ending.','導師把我的兩篇作文初稿放在一起比較，讓我看出怎樣寫好結尾。'],
+    ['Jason Ng',5,5,4,'The weekly plan kept my physics revision manageable. Short practice sessions worked better for me than one long weekend session.','每週計劃讓我能分段溫習物理，比起週末一次過溫習幾小時，更適合我的學習節奏。']
+  ].map(([student,face,subject,rating,en,cn],i)=>({student,face,subject,rating,en,cn,form:i%3===1?'S5':'S6',published:true}))
+}
+function portrait(i){
+  const [bg,hair,coat,skin]=[
+    ['#f5d9d7','#39231f','#a3435d','#f6c4a2'],['#deebe5','#271e1c','#356960','#e8ac85'],
+    ['#f7e4c3','#6b3829','#704f48','#ffd4b2'],['#e2e8ef','#242325','#475a71','#efb894'],
+    ['#efdce5','#2f2425','#9c5552','#fbd1b4'],['#e4e8cf','#462c26','#586549','#cc916e']
+  ][i]
+  const caps=[
+    'M18 39Q13 13 39 11Q65 10 62 42L56 36Q46 34 39 21Q33 31 23 34Z',
+    'M18 39Q10 25 20 19L17 12L28 14Q37 4 51 12L59 9L57 16Q69 20 60 41L55 30L50 27Q36 35 22 29Z',
+    'M18 40Q13 10 39 11Q66 10 63 43L55 33H44L42 24L39 33H23Z',
+    'M18 39Q11 29 20 18Q24 8 39 10Q62 5 62 31L59 39L55 26Q45 28 38 21Q34 30 22 32Z',
+    'M18 42Q12 14 34 11Q58 7 62 31L60 43L53 30Q42 29 32 22L22 35Z',
+    'M18 38Q10 30 17 24Q14 17 23 16Q26 8 34 11Q41 4 47 11Q55 9 58 16Q68 18 62 26L60 39L55 32L54 27Q45 32 39 27Q32 33 24 28Z'
+  ]
+  return `<svg class="portrait" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="${bg}"/>
+    <g fill="${hair}">${i%2===0?'<path d="M18 32Q16 12 40 12T62 32L66 67H14Z"/>':''}${i===4?'<circle cx="47" cy="12" r="11"/>':''}</g>
+    <path fill="${coat}" d="M5 82Q8 62 34 60H46Q73 62 75 82"/>
+    <path fill="white" d="M29 61L40 79L51 61Z"/>
+    <g fill="${skin}"><path d="M34 49H46V63Q40 70 34 63Z"/><circle cx="21" cy="40" r="5"/><circle cx="59" cy="40" r="5"/><rect x="21" y="16" width="38" height="42" rx="18"/></g>
+    <path d="${caps[i]}" fill="${hair}"/><g stroke="${hair}" fill="none" stroke-linecap="round" stroke-width="1.6">
+    <path d="M29 35l5-1M46 34l5 1M32 40v1M48 40v1M36 49q4 3 8 0"/>
+    ${[1,4].includes(i)?'<circle cx="32" cy="40" r="6"/><circle cx="48" cy="40" r="6"/><path d="M38 40h4M26 39l-5-2m33 2 5-2"/>':''}</g></svg>`
+}
+function batchDate(a){
+  let d=new Date(a.day+'T12:00:00+08:00')
+  return d.toLocaleDateString(zh?'zh-HK':'en-GB',{weekday:'short',month:'short',day:'numeric',timeZone:'Asia/Hong_Kong'})
+}
+function activeBatches(){
+  let allowed=visible()
+  return db.batches.filter(a=>a.published&&a.day>=date()&&allowed.includes(a.course)&&db.courses[a.course].batch!=='Closed').sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))
+}
+function batchCard(a){
+  let i=a.course,c=db.courses[i]
+  return `<a class="batchCard tone${c.s%3}" href="${path(66,i,0)}">
+    <div class="batchHead"><span class="subjectMark">${icon(sym[c.s],23)}</span><span>${tr(subjects[c.s])}</span></div>
+    <h3>${tr(c.name).split(' · ').at(-1)}</h3>
+    <p>${esc(db.tutors[c.t].name)} · ${tr(c.form)} · ${tr(c.lang)}</p>
+    <div class="batchDate">${icon('calendar',17)} ${batchDate(a)} · ${a.time} HKT</div>
+    <div class="batchEnd"><span>${money(c.price)}</span><small>${zh?'尚餘 '+a.seats+' 個名額':a.seats+(a.seats===1?' seat left':' seats left')}</small>${icon('arrow',17)}</div>
+  </a>`
+}
+function batchSection(){
+  let items=activeBatches()
+  if(!items.length)return ''
+  return heading('Upcoming batches',items.length>3?`<button class="link" aria-expanded="false" onclick="expandBatches(this)">${t('View all')} (${items.length}) →</button>`:'')+
+    row(items.map(batchCard).join(''),'grid batchGrid')
+}
+function expandBatches(el){
+  let more=$('.batchGrid').classList.toggle('expanded')
+  el.setAttribute('aria-expanded',String(more))
+  el.textContent=more?t('Show less~收起'):t('View all')+' ('+activeBatches().length+') →'
+}
+const reviewText=a=>esc(zh?a.cn:a.en)
+function ratingStars(n){
+  return `<div class="ratingStars" role="img" aria-label="${n} / 5">${repeat(5,i=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="${destinationPaths[60]}" fill="${i<n?'#b87a22':'#e9dcd2'}"/></svg>`)}</div>`
+}
+let reviewIndex=0,reviewTimer,reviewPaused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function reviewSection(){
+  const reviews=db.reviews.filter(a=>a.published)
+  if(!reviews.length)return ''
+  if(reviewIndex>=reviews.length)reviewIndex=0
+  return heading('Student reviews',tag('Sample reviews~示範評價'))+
+    `<section id="reviews" aria-label="${t('Student reviews')}" aria-roledescription="${t('Carousel~輪播')}" tabindex="0">
+      <div class="reviewWindow"><div class="reviewTrack">${reviews.map((a,i)=>`<article class="reviewSlide" aria-hidden="${i!==reviewIndex}">
+        <div class="reviewer">${portrait(a.face)}<div><h3>${esc(a.student)}</h3><p>${tr(a.form)} · ${tr(subjects[a.subject])}</p></div></div>
+        <div class="reviewQuote">${ratingStars(a.rating)}<blockquote>${zh?'「':'“'}${reviewText(a)}${zh?'」':'”'}</blockquote></div>
+      </article>`).join('')}</div></div>
+      ${reviews.length>1?`<div class="reviewControls">
+        <div class="reviewDots">${reviews.map((_,i)=>`<button aria-label="${t('Review')} ${i+1}" aria-current="${i===reviewIndex}" onclick="moveReview(${i})"></button>`).join('')}</div>
+        <div class="row"><button id="cycle" onclick="pauseReviews()"></button>
+        <button aria-label="${t('Previous')}" onclick="moveReview(reviewIndex-1)">${icon('arrow',17)}</button>
+        <button aria-label="${t('Next')}" onclick="moveReview(reviewIndex+1)">${icon('arrow',17)}</button></div></div>`:''}
+    </section>`
+}
+function pauseReviews(){
+  reviewPaused=!reviewPaused
+  refreshCycle()
+}
+function refreshCycle(){
+  clearInterval(reviewTimer)
+  let el=$('#cycle')
+  if(!el)return
+  el.textContent=t(reviewPaused?'Play':'Pause')
+  if(!reviewPaused)reviewTimer=setInterval(()=>{
+    if(document.hidden||dialog.open||chatOpen||!$('#reviews'))return
+    if(matchMedia('(hover:hover)').matches&&$('#reviews').matches(':hover'))return
+    moveReview(reviewIndex+1,false)
+  },6800)
+}
+function moveReview(n,restart=true){
+  let slides=all('.reviewSlide')
+  if(!slides.length)return
+  reviewIndex=(n+slides.length)%slides.length
+  $('.reviewTrack').style.transform='translateX(-'+reviewIndex*100+'%)'
+  slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==reviewIndex)))
+  all('.reviewDots button').forEach((dot,i)=>dot.setAttribute('aria-current',String(i===reviewIndex)))
+  if(restart)refreshCycle()
+}
+function bindReviews(){
+  clearInterval(reviewTimer)
+  let el=$('#reviews')
+  if(!el)return
+  moveReview(reviewIndex)
+  el.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault();moveReview(reviewIndex+(e.key==='ArrowLeft'?-1:1))
+  }
+  let x=0,y=0
+  el.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
+  el.ontouchend=e=>{
+    let d=x-e.changedTouches[0].clientX
+    if(Math.abs(d)>45&&Math.abs(d)>Math.abs(y-e.changedTouches[0].clientY))moveReview(reviewIndex+Math.sign(d))
+  }
+}
+
+function showcaseManager(kind){
+  const review=kind==='reviews',records=db[kind]
+  const controls=i=>row(
+    btn('Edit',`editShowcase('${kind}',${i})`,'outline')+
+    btn(records[i].published?'Unpublish~取消發佈':'Publish',`changeShowcase('${kind}',${i},'publish')`,'link')+
+    (review&&i>0?btn('Move up~上移',`changeShowcase('reviews',${i},'up')`):'')+
+    btn('Delete',`changeShowcase('${kind}',${i},'delete')`))
+  return stack(line(
+    btn(review?'Add review~新增評價':'Add batch~新增班別',`editShowcase('${kind}')`,'primary')+
+    btn('Preview homepage~預覽首頁',`previewShowcase('${kind}')`,'outline')
+  )+panel(records.map((a,i)=>{
+    const status=tag(!a.published?'Draft':!review&&!activeBatches().includes(a)?'Not shown~未顯示':'Published')
+    return review?row(
+      portrait(a.face)+`<div class="grow">${row('<strong>'+esc(a.student)+'</strong>'+ratingStars(a.rating)+status)}
+      <p>${tr(a.form)} · ${tr(subjects[a.subject])}</p><p>${reviewText(a)}</p></div>`+controls(i),'row item reviewItem'):
+      item(name(a.course),esc(a.day)+' · '+a.time+' HKT · '+a.seats+' '+t('seats~個名額')+' '+status,controls(i))
+  }).join('')||empty()))
+}
+function changeShowcase(kind,i,action){
+  let records=db[kind]
+  if(action==='delete'){
+    if(!confirm(t('Remove this entry from the homepage?~確定要移除此首頁項目嗎？')))return
+    records.splice(i,1)
+  }else if(action==='up'){
+    records.splice(i-1,0,records.splice(i,1)[0])
+  }else records[i].published=!records[i].published
+  syncBatches()
+  reviewIndex=0;done()
+}
+function syncBatches(){
+  const ids=db.batches.filter(a=>a.published&&a.day>=date()).map(a=>a.course)
+  db.courses.forEach((c,i)=>{
+    if(c.batch==='Closed')return
+    if(ids.includes(i))c.batch='Upcoming'
+    else if(c.batch==='Upcoming')c.batch=''
+  })
+}
+function previewShowcase(kind){
+  go(0,0,0)
+  setTimeout(()=>$(kind==='reviews'?'#reviews':'.batchGrid')?.scrollIntoView({block:'center'}),100)
+}
+function editShowcase(kind,index=-1){
+  const review=kind==='reviews',a=db[kind][index]||{}
+  let fields
+  if(review){
+    fields=row(field('studentName','Student',a.student||'','text','maxlength="40"')+sel('studentForm','Form',forms,a.form||'S6'))+
+      row(subjectSelect('reviewSubject',a.subject??0)+sel('reviewStars','Rating~評分',[5,4,3,2,1],a.rating??5))+
+      `<fieldset class="facePicker"><legend>${t('Profile picture~頭像')}</legend>${repeat(6,i=>`<label><input type="radio" name="face" value="${i}" aria-label="${t('Avatar~頭像')} ${i+1}" ${i===(a.face??0)?'checked':''}>${portrait(i)}</label>`)}</fieldset>`+
+      area('quoteEn','Review · English~評價 · 英文',a.en||'')+area('quoteCn','Review · 繁體中文~評價 · 繁體中文',a.cn||'')
+  }else{
+    let ids=visible().filter(i=>db.courses[i].batch!=='Closed')
+    if(a.course!=null&&!ids.includes(a.course))ids.unshift(a.course)
+    fields=`<label>${t('Courses')}<select id="batchCourse">${ids.map(i=>`<option value="${i}" ${i===a.course?'selected':''}>${name(i)} · ${tr(db.courses[i].form)}</option>`).join('')}</select></label>`+
+      row(field('batchDate','Start date',a.day||date(7),'date')+field('batchTime','Time · HKT~時間 · 香港時間',a.time||'18:00','time')+
+      field('batchSeats','Seats left~剩餘名額',a.seats??12,'number','min="1" max="999"'))+
+      '<p>'+t('The homepage shows the next three published batches in date order. Use View all for later dates.~首頁按日期顯示最近三個已發佈班別。選擇「查看全部」可瀏覽其他日期。')+'</p>'
+  }
+  box(review?'Student reviews':'Upcoming batches',fields+`<p id="formIssue" role="alert"></p>`+
+    row(btn('Save draft',`saveShowcase('${kind}',${index},false)`,'outline')+btn('Publish',`saveShowcase('${kind}',${index},true)`,'primary')))
+  all('dialog textarea').forEach(el=>el.maxLength=240)
+}
+function saveShowcase(kind,index,published){
+  let entry,issue=msg=>$('#formIssue').textContent=t(msg)
+  if(kind==='reviews'){
+    const student=v('studentName'),en=v('quoteEn'),cn=v('quoteCn')
+    if(!student||(!en&&!cn))return issue('Add a name and a review.~請填寫姓名及評價。')
+    if(published&&(!en||!cn))return issue('Fill in both languages before publishing.~請先填寫中英文評價。')
+    entry={student,en,cn,face:+$('dialog input[name=face]:checked').value,subject:num('reviewSubject'),rating:num('reviewStars'),form:v('studentForm'),published}
+  }else{
+    let course=num('batchCourse'),seats=num('batchSeats'),day=v('batchDate'),time=v('batchTime')
+    if(!v('batchCourse')||!day||!time||!Number.isInteger(seats)||seats<1||seats>999)return issue('Choose a course, date, time and 1–999 seats.~請選擇課程、日期、時間及 1 至 999 個名額。')
+    if(published&&day<date())return issue('Choose today or a later date.~請選擇今天或之後的日期。')
+    entry={course,seats,day,time,published}
+  }
+  if(index<0)db[kind].unshift(entry)
+  else db[kind][index]=entry
+  syncBatches();reviewIndex=0;done(published?'Published':'Saved')
+}
+
 // The public catalogue lists paid courses. Learner tools use the selected demo profile.
 const previewStaff=()=>[2,3,8,9].includes(r)
 function ownsSubject(s){
@@ -703,12 +1089,11 @@ function subjectPicker(){
 function home(){
   return banner(0)+heading('Explore subjects',btn('All subjects →~所有科目 →','subjectPicker()','link'))+
     subjectsUI(6)+heading('Featured courses',link(1,'View all →~查看全部 →',0,0,'link'))+
-    cards(visible().slice(0,3))+heading('Upcoming batches')+
-    courseRows(visible().filter(i=>db.courses[i].batch==='Upcoming').slice(0,3))+
+    cards(visible().slice(0,3))+batchSection()+
     heading('Digital Notes',link(2,'View all'))+publicMaterials(2,3)+
     heading('Our Tutors',link(5,'View all'))+tutorList(3)+
     heading('Mock Tests',link(4,'View all'))+publicMaterials(4,3)+
-    heading('Student reviews')+panel(tag('Sample')+t('“The worked examples helped me explain each step in my answer.” — Chloe Lau~「例題讓我學會清楚交代每個解題步驟。」— Chloe Lau'))+
+    reviewSection()+
     heading('FAQs')+faq()
 }
 const publicSubtitles={
@@ -762,7 +1147,7 @@ const scenarios=[[0,0],[0,66,5],[1,0],[1,65],[1,4],[1,18],[1,14],[2,0],[2,14],[3
 function step(n){tour=n;if(n<0)return render();let [role,page,i]=scenarios[n];go(page,i||0,role)}
 function tourBar(){return row(`<strong>${tour+1}/13 · ${tr(roles[r])} / ${tr(pages[p])}</strong> <span>${tr(programGuide())}</span>`+row((tour?btn('Previous','step(tour-1)'):'')+btn(tour===12?'Done':'Next','step(tour===12?-1:tour+1)','primary')+btn('Close','step(-1)')),'tour')}
 function demo(){box('Demo Mode',row(roles.map((s,i)=>btn(s,`go(0,0,${i})`,r===i?'primary':'outline')).join(''))+sel('switcher','Student',db.users.slice(0,8).map(u=>u.name),db.u,'switchUser(+this.value)',true)+btn('Presentation mode','step(0)','primary')+fold('Simulate~模擬操作',row(['Payment','Failed','Enrolments','Doubt Solving','Notification','New student','Expired course~課程到期'].map((s,i)=>btn(s,`simulate(${i})`)).join('')))+btn('Reset demo data','resetDemo()'))}
-function resetDemo(){if(confirm(t('Reset demo data')+'?')){db=seed();chatOpen=false;chatTrail=[];db.zh=zh;tour=-1;filters={};go(0,0,0)}}
+function resetDemo(){if(confirm(t('Reset demo data')+'?')){db=seed();reviewIndex=0;chatOpen=false;chatTrail=[];db.zh=zh;tour=-1;filters={};go(0,0,0)}}
 function switchUser(u){let keys=list('notes|progress|results|mistakes|tasks|saved|library|chats|essay|plan|test|settings|wish|cart|compare|recent|temp|highlights|scores|jgrades|programmes|submissions|attendance|reviews|reminders|wait|code|office|examset|group|groupType|weak|studySubjects|preferred|mockDay|hourGoal|day|statSubject|statType|ai|onlySaved|major|uni|readerDraft|universities|hideProgress|hideAttendance|planType|statSubject|days|prompt');db.personal??={};db.personal[db.u]=Object.fromEntries(keys.map(k=>[k,db[k]]));let init=seed();init.progress={};init.tasks=[];for(let k of keys)db[k]=(db.personal[u]||init)[k];chatTrail=[];db.u=u;delete db.gift;go(0,0,1)}
 function simulate(i){let c=visible().find(j=>!user().ids.includes(j))??0;if(i<2){db.cart=[c];db.gift=db.u;return pay(i)}if(i===2)grant({u:db.u,ids:[c]});if(i===3)return post(17,0,'02:30',topics[0]);if(i===4)note('New message');if(i===5)addStudent();if(i===6)user().ids.pop();done()}
 function settings(){return stack(panel(row(field('nick','Name',user().name)+sel('lang','Language',['English','繁體中文'],+zh,'toggleLang()',true)+sel('year','Exam year',[2027,2028,2029],db.settings.year)+sel('form','Form',forms,db.settings.form)+sel('grade','Target grade',grades,db.settings.grade))+['Notifications','Quiet hours~靜音時段','Marketing~推廣','Large text~大字體','Sharing','Device~裝置'].map((x,i)=>`<label><span><input type="checkbox" ${db.settings[i]?'checked':''} onchange="db.settings[${i}]=this.checked;save()"> ${t(x)}</span></label>`).join('')+row(btn('Save',"user().name=v('nick')||user().name;Object.assign(db.settings,{year:num('year'),form:v('form'),grade:v('grade')});done()",'primary')+btn('Download',`download('DEMO.json',JSON.stringify(user()))`)+btn('Reset demo data','resetDemo()'))))}
@@ -809,6 +1194,7 @@ case 33:case 45:return students()
 case 34:return announcements()
 case 35:case 59:case 81:case 82:return financeReports()
 case 50:return r===6?supportStats():r===5?campaigns():overview()
+case 305:case 306:return [3,8].includes(r)?showcaseManager(p===305?'batches':'reviews'):link(0,'Home')
 case 53:return publishContent()
 case 36:return team()
 case 39:return allContent()
@@ -839,9 +1225,9 @@ case 75:return panel(user().ids.map(i=>item(name(i),percent(i)+'%',btn('Download
 case 76:return panel(item(t('Maintenance~系統維護'),'02:00 – 03:00 HKT',tag('Scheduled'))+tag('Demo only')+'Shopify · Bunny Stream · AI '+t('Offline simulation~離線模擬'))
 default:return records()
 }}
-function render(){migrateCatalogue();enhance();seedAssets();clearInterval(interval);playing=false;document.documentElement.lang=zh?'zh-HK':'en';document.title=t(pages[p])+' · DSE Celestial';document.body.classList.toggle('large',!!db.settings[3]);$('#root').innerHTML=layout(content());if(p===12)all('main input[type=checkbox]').forEach(el=>{let i=el.getAttribute('onchange').match(/[0-9]+/)?.[0];if(i){let task=el.closest('.item');task.draggable=true;task.ondragstart=e=>e.dataTransfer.setData('task',i)}});if($('#matches'))filterCourses();if($('#lookup'))tablePage();if($('#seek'))slide();if($('#countdown')){let n=300;interval=setInterval(()=>{if(--n<=0)go(9);else $('#countdown').textContent=clock(n)},1000)}
+function render(){migrateCatalogue();seedShowcase();enhance();seedAssets();clearInterval(interval);playing=false;document.documentElement.lang=zh?'zh-HK':'en';document.title=t(pages[p])+' · DSE Celestial';document.body.classList.toggle('large',!!db.settings[3]);$('#root').innerHTML=layout(content());if(p===12)all('main input[type=checkbox]').forEach(el=>{let i=el.getAttribute('onchange').match(/[0-9]+/)?.[0];if(i){let task=el.closest('.item');task.draggable=true;task.ondragstart=e=>e.dataTransfer.setData('task',i)}});if($('#matches'))filterCourses();if($('#lookup'))tablePage();if($('#seek'))slide();if($('#countdown')){let n=300;interval=setInterval(()=>{if(--n<=0)go(9);else $('#countdown').textContent=clock(n)},1000)}
 if($('#time')&&db.test&&!db.test.pause)interval=setInterval(()=>{let a=db.test;a.elapsed++;if(a.time&&--a.left<=0)return finish();$('#time').textContent=clock(a.time?a.left:a.elapsed);save()},1000)
-all('button,a').forEach(el=>{if(!el.textContent.trim())el.setAttribute('aria-label',t(el.href?(el.href.includes('/25/')?'Notifications':'Cart'):el.querySelector('path')?.getAttribute('d')===paths.menu?'Menu~選單':el.querySelector('path')?.getAttribute('d')===paths.heart?'Wishlist':'Search'))});updateShell();mountChat();save()}
+all('button,a').forEach(el=>{if(!el.textContent.trim()&&!el.hasAttribute('aria-label'))el.setAttribute('aria-label',t(el.href?(el.href.includes('/25/')?'Notifications':'Cart'):el.querySelector('path')?.getAttribute('d')===paths.menu?'Menu~選單':el.querySelector('path')?.getAttribute('d')===paths.heart?'Wishlist':'Search'))});updateShell();mountChat();bindReviews();save()}
 function route(){chatOpen=false;closeBox();let a=location.hash.split('/').slice(1).map(Number);r=roles[a[0]]?a[0]:0;p=a[1]===3?1:pages[a[1]]?a[1]:0;routeId=Number.isInteger(a[2])&&a[2]>=0?a[2]:0;if(p===66&&!db.courses[routeId]||p===65&&!db.courses[Math.floor(routeId/4)]||p===70&&!db.classes[routeId])routeId=0;view=0;if(p===65){db.videoLog??=[];db.videoLog.unshift(stampHKT()+' · '+user().name+' · #'+routeId);db.videoLog.length=Math.min(db.videoLog.length,40)}render();window.scrollTo(0,0)}
 window.onhashchange=route;loadingPreview()
 </script></body></html>
